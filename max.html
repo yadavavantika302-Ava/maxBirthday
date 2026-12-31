@@ -233,24 +233,28 @@
       display:flex;
       flex-direction:column;
       align-items:center;
-      padding:12px 12px 18px;
+      padding:12px 12px 18px 220px;
     }
     .topbar {
-      width:min(100%, 1080px);
+      position:fixed;
+      left:14px;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:20;
+      width:190px;
       display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      align-items:center;
+      flex-direction:column;
+      justify-content:flex-start;
+      align-items:stretch;
       gap:10px;
-      margin-bottom:6px;
     }
     .scene-nav {
       display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
+      flex-direction:column;
+      align-items:stretch;
       gap:5px;
       padding:5px;
-      border-radius:999px;
+      border-radius:24px;
       background:var(--glass);
       border:1px solid var(--glass-border);
       backdrop-filter:blur(14px);
@@ -261,10 +265,12 @@
       border:0;
       border-radius:999px;
       padding:8px 13px;
+      width:100%;
       background:transparent;
       color:var(--muted);
       font-weight:700;
       font-size:.82rem;
+      text-align:left;
       cursor:pointer;
       transition:background .25s, color .25s, box-shadow .25s;
     }
@@ -276,6 +282,8 @@
     }
     .themes {
       display:flex;
+      justify-content:center;
+      width:100%;
       gap:6px;
       padding:6px 10px;
       border-radius:999px;
@@ -931,6 +939,98 @@
     .game-overlay p { margin:0; color:#e5dcf8; font-size:.88rem; max-width:340px }
     .game-touch { display:flex; gap:12px; margin-top:10px }
 
+    /* Cinematic photo montage */
+    .memory-movie {
+      position:relative; width:min(100%,820px); aspect-ratio:16 / 9; min-height:250px;
+      max-height:min(58vh,520px); overflow:hidden; display:grid; place-items:center; margin:12px 0 4px;
+      border:1px solid rgba(255,224,178,.38); border-radius:24px;
+      background:linear-gradient(145deg,#17102d,#09091b);
+      box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 36px rgba(244,114,182,.14); isolation:isolate;
+    }
+    .memory-movie::after {
+      content:""; position:absolute; inset:45% 0 0; z-index:1; pointer-events:none;
+      background:linear-gradient(transparent,rgba(7,5,18,.88));
+    }
+    .memory-movie img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0;
+      transform:scale(1.04); transition:opacity .8s ease,transform 4.2s ease;
+    }
+    .memory-movie img.visible { opacity:1; transform:scale(1.13) }
+    .memory-movie:fullscreen { width:100vw; height:100vh; max-height:none; aspect-ratio:auto; border:0; border-radius:0; background:#05040b }
+    .memory-movie:fullscreen img { object-fit:contain }
+    .memory-caption {
+      position:absolute; z-index:2; left:clamp(14px,4vw,34px); right:clamp(14px,4vw,34px);
+      bottom:clamp(14px,4vw,28px); color:#fff8ff; font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(1.2rem,3.2vw,2rem); text-shadow:0 2px 16px #000; text-align:left;
+    }
+    .memory-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px }
+    .memory-progress { width:min(100%,820px); height:3px; overflow:hidden; border-radius:9px; background:rgba(255,255,255,.15) }
+    .memory-progress span { display:block; width:0; height:100%; background:linear-gradient(90deg,var(--gold),var(--accent)); transition:width .4s ease }
+
+    /* Max's party selector and themed celebration stage */
+    .party-options { width:min(100%,880px); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0 10px }
+    .party-option {
+      min-height:84px; border:1px solid var(--glass-border); border-radius:18px; padding:10px 8px;
+      color:var(--ink); background:var(--glass); font-weight:800; cursor:pointer;
+      display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px;
+      transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+    }
+    .party-option:hover { transform:translateY(-3px); border-color:var(--gold) }
+    .party-option.active { color:#21112e; background:linear-gradient(120deg,var(--gold),var(--accent)); border-color:transparent; box-shadow:0 8px 24px rgba(255,209,102,.32) }
+    .party-option .party-icon { font-size:1.65rem; line-height:1 }
+    .party-stage {
+      position:relative; width:min(100%,880px); min-height:340px; overflow:hidden; border-radius:24px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:22px;
+      border:1px solid rgba(255,224,178,.35); background:radial-gradient(ellipse at 50% 20%,rgba(244,114,182,.28),rgba(19,13,43,.92) 70%);
+      box-shadow:0 20px 50px rgba(0,0,0,.38); text-align:center;
+    }
+    .party-stage[data-party="treats"] { background:radial-gradient(ellipse at 50% 18%,rgba(255,209,102,.32),rgba(24,15,43,.92) 70%) }
+    .party-stage[data-party="bones"] { background:radial-gradient(ellipse at 50% 18%,rgba(167,139,250,.36),rgba(17,12,42,.93) 72%) }
+    .party-stage[data-party="chocolate"] { background:radial-gradient(ellipse at 50% 18%,rgba(133,74,42,.58),rgba(28,14,38,.93) 72%) }
+    .party-stage[data-party="ball"] { background:radial-gradient(ellipse at 50% 18%,rgba(248,65,74,.38),rgba(27,11,37,.94) 72%) }
+    .party-stage h3 { position:relative; z-index:4; margin:0; font-family:Georgia,serif; font-size:clamp(1.25rem,3vw,1.8rem); color:var(--gold) }
+    .party-stage p { position:relative; z-index:4; max-width:550px; margin:0; color:#f1eafd; line-height:1.5 }
+    .party-animation { position:absolute; z-index:3; left:0; right:0; bottom:0; height:62%; overflow:hidden; pointer-events:none }
+    .party-max-sprite {
+      position:absolute; z-index:2; left:-210px; bottom:0; width:clamp(130px,18vw,190px); height:clamp(155px,23vw,230px);
+      filter:drop-shadow(0 5px 8px rgba(0,0,0,.48)); animation:partyMaxRun 6.2s linear infinite;
+    }
+    .party-max-sprite img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+    .party-max-sprite .pose-still { animation:partyPoseStill .52s steps(1,end) infinite }
+    .party-max-sprite .pose-step { animation:partyPoseStep .52s steps(1,end) infinite }
+    @keyframes partyPoseStill { 0%,49% { opacity:1 } 50%,100% { opacity:0 } }
+    @keyframes partyPoseStep { 0%,49% { opacity:0 } 50%,100% { opacity:1 } }
+    .party-friend {
+      position:absolute; left:-90px; bottom:0; z-index:1; font-size:clamp(2.6rem,6vw,4.1rem); line-height:1;
+      filter:drop-shadow(0 5px 7px rgba(0,0,0,.42)); animation:partyFriendRun 5.2s linear infinite;
+    }
+    .party-friend.friend-two { bottom:12px; animation-delay:-1.7s; animation-duration:5.8s }
+    .party-friend.friend-three { bottom:2px; animation-delay:-3.4s; animation-duration:6.4s }
+    .party-stage[data-party="bones"] .party-friend,
+    .party-stage[data-party="chocolate"] .party-friend,
+    .party-stage[data-party="ball"] .party-friend { display:none }
+    @keyframes partyMaxRun { 0% { left:-210px; transform:translateY(0) rotate(-4deg) } 22% { transform:translateY(-11px) rotate(3deg) } 48% { transform:translateY(0) rotate(-3deg) } 72% { transform:translateY(-12px) rotate(3deg) } 100% { left:calc(100% + 210px); transform:translateY(0) rotate(-4deg) } }
+    .party-stage.walk-mode .party-max-sprite { animation:partyMaxWalk 7s linear infinite }
+    .party-stage.walk-mode .party-max-sprite img { animation-duration:.76s }
+    @keyframes partyMaxWalk { 0% { left:-210px; transform:translateY(0) } 25% { transform:translateY(-4px) } 50% { transform:translateY(0) } 75% { transform:translateY(-4px) } 100% { left:calc(100% + 210px); transform:translateY(0) } }
+    @keyframes partyFriendRun { 0% { left:-90px; transform:translateY(0) rotate(-6deg) } 30% { transform:translateY(-8px) rotate(5deg) } 55% { transform:translateY(0) rotate(-4deg) } 100% { left:calc(100% + 90px); transform:translateY(-5px) rotate(5deg) } }
+    .party-rain { position:absolute; z-index:3; inset:0; overflow:hidden; pointer-events:none }
+    .party-rain-item { position:absolute; top:-42px; left:var(--rain-x); font-size:clamp(1.2rem,3vw,2rem); animation:partyRainFall var(--rain-duration,3.8s) linear var(--rain-delay,0s) infinite; opacity:.92 }
+    @keyframes partyRainFall { to { transform:translate3d(18px,390px,0) rotate(320deg); opacity:.18 } }
+    .party-stage.play-mode .party-max-sprite { animation:partyPlayDog 2.8s ease-in-out infinite alternate }
+    .party-ball-video { display:none; width:min(100%,640px); max-height:230px; aspect-ratio:16 / 9; object-fit:contain; border-radius:16px; background:#080716; box-shadow:0 14px 32px rgba(0,0,0,.38) }
+    .party-stage.play-mode .party-animation { display:none }
+    .party-stage.play-mode .party-ball-video { position:relative; z-index:2; display:block }
+    .party-stage.play-mode .party-ball {
+      display:block; position:absolute; z-index:2; left:48%; bottom:22px; width:clamp(56px,8vw,78px); aspect-ratio:1;
+      border-radius:50%; background:radial-gradient(circle at 30% 22%,#fff 0%,#ff9d9d 8%,#f82637 27%,#c50722 69%,#660818 100%);
+      box-shadow:inset -14px -15px 20px rgba(30,0,0,.48),inset 10px 8px 13px rgba(255,255,255,.5),0 12px 34px rgba(255,30,50,.48);
+      animation:partyBallPlay 2.8s ease-in-out infinite alternate;
+    }
+    .party-ball { display:none }
+    @keyframes partyPlayDog { from { left:12%; transform:translateY(0) scaleX(1) } to { left:34%; transform:translateY(-10px) scaleX(1) } }
+    @keyframes partyBallPlay { from { left:48%; bottom:18px; transform:translateY(0) rotate(0) } to { left:64%; bottom:44px; transform:translateY(-12px) rotate(360deg) } }
+
     /* ========== MULTI-APP MUSIC HUB (SPOTIFY / YT / YT STUDIO / SOUNDCLOUD / LOCAL) ========== */
     .music-drawer {
       position:fixed;
@@ -1040,6 +1140,14 @@
       to { transform:translate3d(var(--drift,30px),-125vh,0) rotate(10deg) }
     }
     @keyframes pop { 0% { transform:scale(.35); opacity:1 } 100% { transform:translateY(-35px) scale(1.6); opacity:0 } }
+    @media(max-width:720px) {
+      .app { padding:12px 12px 18px }
+      .topbar { position:relative; inset:auto; transform:none; width:min(100%,1080px); flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; margin-bottom:6px }
+      .scene-nav { width:auto; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; border-radius:999px }
+      .nav-btn { width:auto; text-align:center }
+      .themes { width:auto }
+      .party-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    }
     @media(max-width:640px) {
       .app { padding:10px 8px 16px }
       .nav-btn { padding:6px 10px; font-size:.75rem }
@@ -1323,9 +1431,11 @@
 
   <div class="app">
     <div class="topbar">
-      <nav class="scene-nav" aria-label="Celebration scenes">
+      <nav class="scene-nav" aria-label="Celebration pages">
         <button class="nav-btn active" data-scene="intro" type="button">✨ Intro</button>
         <button class="nav-btn" data-scene="strip" type="button">📸 3D Strip</button>
+        <button class="nav-btn" data-scene="movie" type="button">🎞 Memory Movie</button>
+        <button class="nav-btn" data-scene="party" type="button">Party</button>
         <button class="nav-btn" data-scene="growth" type="button">📈 1-Yr Growth</button>
         <button class="nav-btn" data-scene="story" type="button">💌 Wishes</button>
         <button class="nav-btn" data-scene="cake" type="button">🎂 Cake</button>
@@ -1360,7 +1470,7 @@
         <div class="cinema-badge"><span class="live-dot"></span><span id="bgStatusLabel">Animated 3D Max backdrop playing continuously</span></div>
         <div class="cta-row">
           <button class="btn primary" id="beginBtn" type="button">✨ Enter 3D Strip</button>
-          <button class="btn" id="openMusicIntro" type="button">🎵 Play Spotify / YT Song</button>
+          <button class="btn" id="openMusicIntro" type="button">🎵 Choose Birthday Song</button>
         </div>
       </section>
 
@@ -1387,7 +1497,56 @@
         </div>
       </section>
 
-      <!-- SCENE 2B: 1-YEAR GROWTH JOURNEY (1M → 8M → 10M → 1YR) -->
+      <!-- SCENE 2A: CINEMATIC MAX PHOTO MONTAGE -->
+      <section class="view" id="view-movie" aria-label="Max's animated photo movie">
+        <div class="eyebrow">Little moments, big memories</div>
+        <h2><span class="maxName">Max</span>'s Memory Movie</h2>
+        <p class="subtitle">A moving photo story made from Max's gallery</p>
+        <div class="memory-movie" id="memoryMovie">
+          <img id="memoryImageA" class="visible" alt="Max memory">
+          <img id="memoryImageB" alt="">
+          <div class="memory-caption" id="memoryCaption" aria-live="polite"></div>
+        </div>
+        <div class="memory-progress" aria-hidden="true"><span id="memoryProgress"></span></div>
+        <div class="memory-controls">
+          <button class="btn" id="memoryPrev" type="button" aria-label="Previous memory">Previous</button>
+          <button class="btn primary" id="memoryPlay" type="button" aria-pressed="false">Play movie</button>
+          <button class="btn" id="memoryNext" type="button" aria-label="Next memory">Next</button>
+          <button class="btn" id="memoryFullscreen" type="button">Full screen</button>
+        </div>
+      </section>
+
+      <!-- SCENE 2B: 1-YEAR GROWTH JOURNEY -->
+      <section class="view" id="view-party" aria-label="Max's party celebrations">
+        <div class="eyebrow">Pick Max's party</div>
+        <h2><span class="maxName">Max</span>'s Party</h2>
+        <p class="subtitle">Choose a celebration and let the party begin</p>
+        <div class="party-options" role="group" aria-label="Party choices">
+          <button class="party-option active" type="button" data-party-choice="treats" aria-pressed="true"><span class="party-icon">🐶</span><span>Treats &amp; dog friends</span></button>
+          <button class="party-option" type="button" data-party-choice="bones" aria-pressed="false"><span class="party-icon">🦴</span><span>Bone party</span></button>
+          <button class="party-option" type="button" data-party-choice="chocolate" aria-pressed="false"><span class="party-icon">🍫</span><span>Chocolate party</span></button>
+          <button class="party-option" type="button" data-party-choice="ball" aria-pressed="false"><span class="party-icon">🐕</span><span>Play</span></button>
+        </div>
+        <div class="party-stage" id="partyStage" data-party="treats" aria-live="polite">
+          <div class="party-rain" id="partyRain" aria-hidden="true"></div>
+          <div class="party-animation" aria-hidden="true">
+            <span class="party-friend friend-one">🐕</span>
+            <span class="party-friend friend-two">🐶</span>
+            <span class="party-friend friend-three">🐩</span>
+            <div class="party-max-sprite">
+              <img class="pose-still" src="images/max_3d_3_standing.png" alt="">
+              <img class="pose-step" src="images/max_3d_5_curious.png" alt="">
+            </div>
+            <span class="party-ball"></span>
+          </div>
+          <h3 id="partyTitle">Treats and dog friends!</h3>
+          <p id="partyDescription">A happy get-together with other pups and Drools or Pedigree treats for the dogs.</p>
+          <video class="party-ball-video" id="partyBallVideo" controls playsinline preload="metadata" poster="images/max_3d_5_curious.png" aria-label="Max running and playing at his party">
+            <source src="videos/party/max-ball-1.mp4" type="video/mp4">
+          </video>
+        </div>
+      </section>
+
       <section class="view" id="view-growth" aria-label="Max 1-year growth timeline">
         <div class="eyebrow">Born 25 Jan 2026 → 1st Birthday 25 Jan 2027</div>
         <h2><span class="maxName">Max</span>'s 1-Year Glow-Up</h2>
@@ -1511,10 +1670,10 @@
 
     <!-- Persistent Bottom Controls Dock -->
     <div class="dock" aria-label="Celebration dock">
-      <button class="btn accent" id="musicHubBtn" type="button">🎵 Music Hub</button>
-      <button class="btn" id="music" type="button" aria-pressed="false">Talk to Max</button>
+      <button class="btn accent" id="musicHubBtn" type="button">🎵 Birthday Songs</button>
+      <button class="btn" id="birthdayVoiceBtn" type="button" aria-pressed="false">🔊 Birthday message</button>
       <button class="btn" id="fireworksBtn" type="button">🎆 Fireworks</button>
-      <button class="btn" id="party" type="button">🎈 Balloons</button>
+      <button class="btn" id="party" type="button">Balloons</button>
     </div>
     <div class="footer">Birthday Bloom × 3D Celebration · Born 25 January 2026 · Made with extra belly rubs for <span class="maxName">Max</span> 🐾</div>
   </div>
@@ -1593,14 +1752,21 @@
     const views = {
       intro:  document.querySelector('#view-intro'),
       strip:  document.querySelector('#view-strip'),
+      movie:  document.querySelector('#view-movie'),
+      party:  document.querySelector('#view-party'),
       growth: document.querySelector('#view-growth'),
       story:  document.querySelector('#view-story'),
       cake:   document.querySelector('#view-cake'),
       game:   document.querySelector('#view-game'),
     };
     let currentScene = 'intro';
-    function goScene(name) {
+    function goScene(name, updateUrl = true) {
       if (!views[name]) return;
+      if (updateUrl) {
+        const pageParams = new URLSearchParams(location.search);
+        pageParams.set('page', name);
+        history.pushState({ scene: name }, '', `${location.pathname}?${pageParams.toString()}${location.hash}`);
+      }
       currentScene = name;
       Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === name));
       navBtns.forEach(b => b.classList.toggle('active', b.dataset.scene === name));
@@ -1610,8 +1776,13 @@
       if (name === 'story') playChatSequence();
       if (name === 'cake') launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 2);
       if (name !== 'game') gameRunning = false;
+      if (name !== 'party') partyBallVideo.pause();
     }
     navBtns.forEach(b => b.addEventListener('click', () => goScene(b.dataset.scene)));
+    window.addEventListener('popstate', () => {
+      const page = new URLSearchParams(location.search).get('page') || 'intro';
+      goScene(page, false);
+    });
     document.querySelectorAll('[data-scene-jump]').forEach(b => b.addEventListener('click', () => goScene(b.dataset.sceneJump)));
     document.querySelector('#beginBtn').addEventListener('click', () => {
       launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.3, 3);
@@ -2052,6 +2223,48 @@
       }
       if (added.length) { const first = photoData.length; photoData.push(...added); lastFrontIdx = -1; rebuildRing(); focusIndex(first); }
     });
+    const memoryMovie = document.querySelector('#memoryMovie');
+    const memoryImages = [document.querySelector('#memoryImageA'), document.querySelector('#memoryImageB')];
+    const memoryCaption = document.querySelector('#memoryCaption');
+    const memoryProgress = document.querySelector('#memoryProgress');
+    const memoryPlayBtn = document.querySelector('#memoryPlay');
+    let memoryIndex = 0, memoryFront = 0, memoryTimer = null;
+    function renderMemory(index) {
+      if (!photoData.length) return;
+      memoryIndex = (index + photoData.length) % photoData.length;
+      const item = photoData[memoryIndex], back = 1 - memoryFront;
+      memoryImages[back].src = item.src;
+      memoryImages[back].alt = item.name;
+      memoryImages[back].classList.add('visible');
+      memoryImages[memoryFront].classList.remove('visible');
+      memoryFront = back;
+      memoryCaption.textContent = item.name.replace(/\s*[🐾✨👑💤💛😝🐶]+\s*/gu, ' ').trim();
+      memoryProgress.style.width = `${((memoryIndex + 1) / photoData.length) * 100}%`;
+    }
+    function stopMemoryMovie() {
+      if (memoryTimer) clearInterval(memoryTimer);
+      memoryTimer = null;
+      memoryPlayBtn.textContent = 'Play movie';
+      memoryPlayBtn.setAttribute('aria-pressed', 'false');
+    }
+    renderMemory(0);
+    document.querySelector('#memoryPrev').addEventListener('click', () => renderMemory(memoryIndex - 1));
+    document.querySelector('#memoryNext').addEventListener('click', () => renderMemory(memoryIndex + 1));
+    memoryPlayBtn.addEventListener('click', () => {
+      if (memoryTimer) { stopMemoryMovie(); return; }
+      renderMemory(memoryIndex);
+      memoryPlayBtn.textContent = 'Pause movie';
+      memoryPlayBtn.setAttribute('aria-pressed', 'true');
+      memoryTimer = setInterval(() => renderMemory(memoryIndex + 1), 3600);
+    });
+    document.querySelector('#memoryFullscreen').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else memoryMovie.requestFullscreen?.();
+    });
+    document.addEventListener('fullscreenchange', () => {
+      document.querySelector('#memoryFullscreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    });
+    photoInput.addEventListener('change', () => renderMemory(memoryIndex));
     let rTimer; window.addEventListener('resize', () => { clearTimeout(rTimer); rTimer = setTimeout(rebuildRing, 120); });
     rebuildRing(); requestAnimationFrame(ringTick);
 
@@ -2398,7 +2611,63 @@
       balloonLayer.append(b); setTimeout(() => b.remove(), 17000);
     }
     document.querySelector('#party').addEventListener('click', () => { for (let i = 0; i < 12; i++) setTimeout(() => balloon(4 + Math.random() * 90), i * 110); });
-
+    const partyStage = document.querySelector('#partyStage');
+    const partyTitle = document.querySelector('#partyTitle');
+    const partyDescription = document.querySelector('#partyDescription');
+    const partyRain = document.querySelector('#partyRain');
+    const partyBallVideo = document.querySelector('#partyBallVideo');
+    const partyBallClips = ['videos/party/max-ball-1.mp4', 'videos/party/max-ball-2.mp4'];
+    let partyBallClipIndex = 0;
+    partyBallVideo.addEventListener('ended', () => {
+      partyBallClipIndex = (partyBallClipIndex + 1) % partyBallClips.length;
+      partyBallVideo.src = partyBallClips[partyBallClipIndex];
+      partyBallVideo.play().catch(() => {});
+    });
+    const partyChoices = {
+      treats: { title: 'Treats and dog friends!', description: 'Three pup friends race and play alongside Max at his Drools and Pedigree treat party.' },
+      bones: { title: 'Bone party!', description: 'Max strolls from left to right while a shower of bones falls around the party.' },
+      chocolate: { title: 'A million chocolate treats!', description: 'Chocolate rains over the party for people to enjoy while Max gets dog-safe treats.' },
+      ball: { title: 'Max and his red 3D ball!', description: 'Max plays with his favorite bright red ball as it bounces and rolls across the party.' }
+    };
+    function renderPartyRain(kind) {
+      partyRain.replaceChildren();
+      if (!kind) return;
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'party-rain-item';
+        piece.textContent = kind === 'bones' ? '\u{1F9B4}' : (i % 3 === 0 ? '\u{1F36C}' : '\u{1F36B}');
+        piece.style.setProperty('--rain-x', `${(i * 37) % 100}%`);
+        piece.style.setProperty('--rain-delay', `${-((i * 0.29) % 4.8)}s`);
+        piece.style.setProperty('--rain-duration', `${3.4 + (i % 5) * 0.32}s`);
+        partyRain.append(piece);
+      }
+    }
+    document.querySelectorAll('[data-party-choice]').forEach(button => button.addEventListener('click', () => {
+      const choice = button.dataset.partyChoice, content = partyChoices[choice];
+      if (!content) return;
+      document.querySelectorAll('[data-party-choice]').forEach(option => {
+        const active = option === button;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-pressed', String(active));
+      });
+      partyStage.dataset.party = choice;
+      partyStage.classList.toggle('walk-mode', choice === 'bones' || choice === 'chocolate');
+      partyStage.classList.toggle('play-mode', choice === 'ball');
+      partyTitle.textContent = content.title;
+      partyDescription.textContent = content.description;
+      renderPartyRain(choice === 'bones' ? 'bones' : choice === 'chocolate' ? 'chocolate' : '');
+      if (choice === 'ball') {
+        partyBallClipIndex = 0;
+        partyBallVideo.src = partyBallClips[partyBallClipIndex];
+        partyBallVideo.load();
+        partyBallVideo.play().catch(() => {});
+      } else {
+        partyBallVideo.pause();
+        partyBallClipIndex = 0;
+        partyBallVideo.src = partyBallClips[partyBallClipIndex];
+      }
+      spawnConfetti(28);
+    }));
     /* ==================== VOICE MESSAGE & FANFARE ==================== */
     let audioCtx;
     function playFanfare() {
@@ -2413,62 +2682,7 @@
         });
       } catch {}
     }
-    const musicBtn = document.querySelector('#music');
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let voiceRecognition = null, voiceListening = false, voicePlaying = false;
-    function resetVoiceButton() {
-      voiceListening = false;
-      voicePlaying = false;
-      musicBtn.textContent = 'Talk to Max';
-      musicBtn.setAttribute('aria-pressed', 'false');
-    }
-    musicBtn.addEventListener('click', () => {
-      if (!SpeechRecognition) {
-        musicBtn.textContent = 'Voice input unsupported';
-        return;
-      }
-      if (voicePlaying) {
-        window.speechSynthesis.cancel();
-        resetVoiceButton();
-        return;
-      }
-      if (voiceListening) {
-        voiceRecognition.stop();
-        return;
-      }
-      voiceRecognition = new SpeechRecognition();
-      voiceRecognition.lang = navigator.language || 'en-US';
-      voiceRecognition.interimResults = false;
-      voiceRecognition.maxAlternatives = 1;
-      voiceRecognition.onstart = () => {
-        voiceListening = true;
-        musicBtn.textContent = 'Listening...';
-        musicBtn.setAttribute('aria-pressed', 'true');
-      };
-      voiceRecognition.onresult = event => {
-        const heard = event.results[0][0].transcript.trim();
-        if (!heard) return;
-        const reply = new SpeechSynthesisUtterance(heard);
-        reply.pitch = 1.65;
-        reply.rate = 1.08;
-        reply.onend = resetVoiceButton;
-        reply.onerror = resetVoiceButton;
-        voicePlaying = true;
-        musicBtn.textContent = 'Stop Max';
-        window.speechSynthesis.speak(reply);
-      };
-      voiceRecognition.onerror = event => {
-        voiceListening = false;
-        musicBtn.textContent = event.error === 'not-allowed' ? 'Allow microphone access' : 'Try talking again';
-        musicBtn.setAttribute('aria-pressed', 'false');
-      };
-      voiceRecognition.onend = () => {
-        voiceListening = false;
-        if (!voicePlaying) resetVoiceButton();
-      };
-      try { voiceRecognition.start(); }
-      catch { resetVoiceButton(); }
-    });    /* ==================== MULTI-APP MUSIC HUB (SPOTIFY / YT / YT STUDIO / SOUNDCLOUD / LOCAL) ==================== */
+    /* ==================== MULTI-APP MUSIC HUB (SPOTIFY / YT / YT STUDIO / SOUNDCLOUD / LOCAL) ==================== */
     const musicDrawer = document.querySelector('#musicDrawer');
     const hubTabs = [...document.querySelectorAll('.hub-tab')];
     const embedForm = document.querySelector('#embedForm');
@@ -2627,6 +2841,9 @@
       }
     });
     trackSelect.addEventListener('change', () => { songPlayer.src = songUrls[Number(trackSelect.value)]; songPlayer.play().catch(() => {}); });
+
+    const initialPage = new URLSearchParams(location.search).get('page');
+    if (initialPage && views[initialPage]) goScene(initialPage, false);
 
   </script>
 </body>
